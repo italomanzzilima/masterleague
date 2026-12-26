@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -28,14 +29,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const [leaguesCount] = await db.select({ value: count() }).from(master_league);
-  
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <body className="min-h-full md:flex bg-[#06080f] text-slate-200">
-        <Sidebar masterLeaguesCount={leaguesCount.value} />
+        <Suspense fallback={<Sidebar masterLeaguesCount={leaguesCount.value} />}>
+          <Sidebar masterLeaguesCount={leaguesCount.value} />
+        </Suspense>
         <div className="flex-1 flex flex-col min-h-screen overflow-y-auto">
           {children}
         </div>

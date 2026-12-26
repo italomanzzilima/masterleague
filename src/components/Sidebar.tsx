@@ -1,23 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  Home,
-  LayoutGrid,
-  Calendar,
-  Shield,
-  Trophy,
-  Layers,
-  Gamepad2,
-} from "lucide-react";
+import { Shield, Trophy, Layers, Gamepad2, Calendar, Home, LayoutGrid } from "lucide-react";
 
 interface SidebarProps {
   masterLeaguesCount?: number;
+  pathname?: string;
 }
 
-export function Sidebar({ masterLeaguesCount = 3 }: SidebarProps) {
-  const pathname = usePathname();
+export function Sidebar({ masterLeaguesCount = 3, pathname }: SidebarProps) {
 
   const workspaceNav = [
     { name: "Home", href: "/", icon: Home },
@@ -64,7 +53,7 @@ export function Sidebar({ masterLeaguesCount = 3 }: SidebarProps) {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname?.startsWith(item.href);
+                  : pathname?.startsWith(item.href) ?? false;
               const Icon = item.icon;
 
               return (
