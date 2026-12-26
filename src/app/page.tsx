@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { OverviewCard } from "@/components/OverviewCard";
 import { LeagueCard } from "@/components/LeagueCard";
 import { StaticLeagueCard } from "@/components/StaticLeagueCard";
+import Link from "next/link";
 
 export default async function Home() {
   // Fetch stats
@@ -62,7 +63,7 @@ export default async function Home() {
             </Button>
             <Button variant="outline" className="w-full sm:w-auto bg-[#161b30]/50 border-[#23263d] hover:bg-[#1c223d] text-white rounded-xl px-6 h-12 font-semibold">
               <Plus className="w-4 h-4 mr-2" />
-              New league
+              <Link href="/master-leagues/create">New league</Link>
             </Button>
           </div>
         </div>
@@ -105,7 +106,7 @@ export default async function Home() {
           </div>
           <Button className="w-full sm:w-auto bg-[#141a2e] border border-[#1e2640] hover:bg-[#1c2440] text-indigo-300 rounded-xl px-4 h-10 text-sm font-semibold">
             <Plus className="w-4 h-4 mr-2" />
-            New league
+            <Link href="/master-leagues/create">New league</Link>
           </Button>
         </div>
 
