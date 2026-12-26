@@ -37,7 +37,7 @@ Personal web application to record PES 2021 Master Leagues played using patches.
 
 ### Phase 4: User Interface & Dashboard
 - **Home page**: modern intro with project overview, navigation to dashboard (done)
-- **Dashboard**: list of Master Leagues with cards showing title, patch, status, quick actions
+- **Dashboard**: list of Master Leagues with cards showing title, patch, status, quick actions (done)
 - **League detail page**: show seasons, clubs, trophies with image thumbnails
 - Use Shadcn UI components consistently with skeleton loading and error states
 
