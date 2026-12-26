@@ -40,11 +40,18 @@ export async function PUT(
     const { id: idParam } = await params;
     const id = parseInt(idParam);
     const body = await request.json();
-    const { name, shield_path } = body;
+    const { name, shield_path, master_league_id } = body;
+
+    if (!name) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Name is required" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
     const [c] = await db
       .update(club)
-      .set({ name, shield_path })
+      .set({ name, shield_path, master_league_id })
       .where(eq(club.id, id))
       .returning();
 
