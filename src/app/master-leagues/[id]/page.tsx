@@ -2,10 +2,12 @@ import { db } from "@/lib/db";
 import { master_league, season, club, trophy } from "@/schema";
 import { eq, desc } from "drizzle-orm";
 import { notFound } from 'next/navigation';
+import Link from "next/link";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DeleteLeagueButton } from "./DeleteLeagueButton";
 import { Calendar, Shield, Trophy, ChevronRight, Plus } from "lucide-react";
 
 export const metadata = {
@@ -46,12 +48,25 @@ export default async function MasterLeagueDetail(
           <ChevronRight className="w-4 h-4 text-slate-500" />
           <span className="text-slate-400">{league.title}</span>
         </div>
-        <Button
-          variant="ghost"
-          className="px-4 py-2 rounded-lg text-sm text-indigo-300 border border-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors"
-        >
-          ← Leagues List
-        </Button>
+       <div className="flex items-center gap-2">
+          <Link href={`/master-leagues/${league.id}/edit`}>
+            <Button
+              variant="ghost"
+              className="px-4 py-2 rounded-lg cursor-pointer text-sm text-indigo-300 border border-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors"
+            >
+              Edit
+            </Button>
+          </Link>
+          <DeleteLeagueButton id={league.id} />
+          <Link href="/">
+            <Button
+              variant="ghost"
+              className="px-4 py-2 rounded-lg cursor-pointer text-sm text-indigo-300 border border-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors"
+            >
+              ← Leagues List
+            </Button>
+          </Link>
+        </div>
       </header>
 
       {/* League Info Card */}

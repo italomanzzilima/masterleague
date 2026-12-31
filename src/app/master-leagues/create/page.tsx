@@ -23,7 +23,7 @@ export default function CreateMasterLeaguePage() {
         <Link href="/">
           <Button
             variant="ghost"
-            className="px-4 py-2 rounded-lg text-sm text-indigo-300 border border-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors"
+            className="px-4 py-2 rounded-lg cursor-pointer text-sm text-indigo-300 border border-indigo-300 hover:bg-indigo-600 hover:text-white transition-colors"
           >
             ← Leagues List
           </Button>

@@ -57,14 +57,18 @@ export default async function Home() {
             Record your PES 2021 careers, clubs, seasons and trophies.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button className="w-full sm:w-auto bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl px-6 h-12 font-semibold shadow-lg shadow-indigo-500/20 border-none">
-              <LayoutGrid className="w-4 h-4 mr-2" />
+             <Link href="/dashboard">
+              <Button className="w-full cursor-pointer sm:w-auto bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl px-6 h-12 font-semibold shadow-lg shadow-indigo-500/20 border-none">
+                <LayoutGrid className="w-4 h-4 mr-2" />
               Dashboard
-            </Button>
-            <Button variant="outline" className="w-full sm:w-auto bg-[#161b30]/50 border-[#23263d] hover:bg-[#1c223d] text-white rounded-xl px-6 h-12 font-semibold">
-              <Plus className="w-4 h-4 mr-2" />
-              <Link href="/master-leagues/create">New league</Link>
-            </Button>
+              </Button>
+            </Link>
+            <Link href="/master-leagues/create">
+              <Button variant="outline" className="w-full cursor-pointer sm:w-auto bg-[#161b30]/50 border-[#23263d] hover:bg-[#1c223d] text-white rounded-xl px-6 h-12 font-semibold">
+                <Plus className="w-4 h-4 mr-2" />
+                New league
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -104,10 +108,12 @@ export default async function Home() {
             <h2 className="text-xl font-bold text-white">Master Leagues</h2>
             <p className="text-sm text-slate-500">Browse and manage your saved careers.</p>
           </div>
-          <Button className="w-full sm:w-auto bg-[#141a2e] border border-[#1e2640] hover:bg-[#1c2440] text-indigo-300 rounded-xl px-4 h-10 text-sm font-semibold">
-            <Plus className="w-4 h-4 mr-2" />
-            <Link href="/master-leagues/create">New league</Link>
-          </Button>
+          <Link href="/master-leagues/create">
+            <Button className="w-full cursor-pointer sm:w-auto bg-[#141a2e] border border-[#1e2640] hover:bg-[#1c2440] text-indigo-300 rounded-xl px-4 h-10 text-sm font-semibold">
+              <Plus className="w-4 h-4 mr-2" />
+            New league
+            </Button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
