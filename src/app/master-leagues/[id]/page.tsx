@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DeleteLeagueButton } from "./DeleteLeagueButton";
 import { Calendar, Shield, Trophy, ChevronRight, Plus } from "lucide-react";
 
 export const metadata = {
@@ -56,6 +57,7 @@ export default async function MasterLeagueDetail(
               Edit
             </Button>
           </Link>
+          <DeleteLeagueButton id={league.id} />
           <Link href="/">
             <Button
               variant="ghost"

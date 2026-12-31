@@ -35,6 +35,21 @@ export async function updateMasterLeague(
   }
 }
 
+export async function deleteMasterLeague(id: number) {
+  try {
+    await db.delete(master_league).where(eq(master_league.id, id));
+
+    revalidatePath("/dashboard");
+    revalidatePath("/");
+    revalidatePath(`/master-leagues/${id}`);
+
+    return { success: true };
+  } catch (error) {
+    console.error("Error deleting master league:", error);
+    return { success: false, error: "Failed to delete master league" };
+  }
+}
+
 export async function createMasterLeague(formData: {
   title: string;
   patch_name?: string;
