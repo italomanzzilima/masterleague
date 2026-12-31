@@ -8,6 +8,7 @@ import {
   Circle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export function LeagueCard({ league }: any) {
   const statusColors: any = {
@@ -51,11 +52,13 @@ export function LeagueCard({ league }: any) {
             {league.trophies?.length || 0} trophies
           </div>
         </div>
-
-        <Button variant="ghost" className="w-full bg-[#141a2e] border border-[#1e2640] hover:bg-indigo-600 hover:text-white text-slate-300 rounded-xl h-11 transition-all group-hover:border-indigo-500/50">
-          <span className="flex-1 text-left">View career</span>
-          <ArrowRight className="w-4 h-4" />
-        </Button>
+        
+        <Link href={`/master-leagues/${league.id}`}>
+          <Button variant="ghost" className="w-full cursor-pointer bg-[#141a2e] border border-[#1e2640] hover:bg-indigo-600 hover:text-white text-slate-300 rounded-xl h-11 transition-all group-hover:border-indigo-500/50">
+            <span className="flex-1 text-left">View career</span>
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </Link>
       </CardContent>
     </Card>
   );

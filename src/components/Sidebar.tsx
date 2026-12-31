@@ -77,39 +77,6 @@ export function Sidebar({ masterLeaguesCount = 3, pathname }: SidebarProps) {
             })}
           </nav>
         </div>
-
-        {/* Collection section */}
-        <div className="space-y-1">
-          <p className="px-3 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-            Collection
-          </p>
-          <nav className="space-y-1 pt-1">
-            {collectionNav.map((item) => {
-              const isActive = pathname?.startsWith(item.href);
-              const Icon = item.icon;
-
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                    isActive
-                      ? "bg-[#252352] text-purple-300 font-semibold"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-[#151b2e]"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-4 h-4 text-slate-400" />
-                    <span>{item.name}</span>
-                  </div>
-                  <span className="text-xs bg-[#1b233d] text-slate-400 font-semibold px-2 py-0.5 rounded-md">
-                    {String(item.count).padStart(2, "0")}
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
       </div>
 
       {/* Bottom PES card */}
